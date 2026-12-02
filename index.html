@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>System Rezerwacji miejsc w kinie</title>
 
+
     <style>
       html, body { height: 100%; }
       :root { scrollbar-gutter: auto !important; }
@@ -39,14 +40,17 @@
                 </button>
                 <div class="menu">
                   <a class="menu-item active">Wybierz film</a>
-                  <a class="menu-item">{film 1}</a>
-                  <a class="menu-item">{film 2}</a>
+                  <a class="menu-item">D-DAY</a>
+                  <a class="menu-item">Akademia Pana Dettlaffa</a>
+                  <a class="menu-item">Akademia Pana Dettlaffa</a>
                 </div>
               </div>
             </div>
         </div>
         <div class="row flex-grow-1 pt-5 px-5 pb-5" style="min-height: 0;">
-          <div class="col-9 text-center"><h1 id="wybierzFilmTekst1">Wybierz film</h1></div>
+          <div class="col-9" id="kontenerNaMiejsca">
+
+          </div>
           <div class="col-3">
             <div class="bg-secondary h-100 w-100 rounded text-center">
               <h1 id="wybierzFilmTekst2">Wybierz film</h1>
@@ -55,6 +59,13 @@
         </div>
         
     </div>
+    </div>
+    </div>
+
+    <script src="generowanieMiejsc.js"></script>
+    <script>
+      generujMiejsca(document.getElementById("kontenerNaMiejsca"));
+    </script>
 
 
 
