@@ -1,7 +1,86 @@
+
 $(function() {
+
+    const wybraneMiejsca = new Map();
+
     $("#kontenerNaMiejsca").on("click", ".miejsce", function () {
-    const rzad = $(this).data("rzad");     
-    const numer = $(this).data("numer");        
-    $(this).toggleClass("wybraneMiejsce")
+        const rzad = $(this).data("rzad");
+        const numer = $(this).data("numer");
+        const isVip = $(this).data("vip");
+        const cenaMiejsca = parseFloat($(this).data("cena"));
+
+        if (wybraneMiejsca.has(rzad + numer)) {
+            wybraneMiejsca.delete(rzad + numer);
+            $(this).toggleClass("wybraneMiejsce");
+
+        } else if (wybraneMiejsca.size < 6) {
+            wybraneMiejsca.set(rzad + numer, {
+                vip: isVip,
+                cena: cenaMiejsca,
+                cenaPoczatkowa: cenaMiejsca
+            });
+
+            $(this).toggleClass("wybraneMiejsce");
+
+        } else {
+            alert("za duzo");
+            return;
+        }
+
+        odswiezListeMiejsc(rzad, numer, isVip, cenaMiejsca);
     });
-})
+
+
+    $("#kontenerNaWybraneMiejsca").on("change", "select", function () {
+
+        const id = $(this).parent().attr("id");
+        const numerMiejsca = id.replace(/(vip|)$/, "");
+
+        const miejsce = wybraneMiejsca.get(numerMiejsca);
+
+        if ($(this).val() === "ulgowy") {
+            miejsce.cena = miejsce.cenaPoczatkowa * 0.7;
+        } else {
+            miejsce.cena = miejsce.cenaPoczatkowa;
+        }
+
+        console.log(wybraneMiejsca);
+    });
+
+});
+
+
+function odswiezListeMiejsc(rzad, numer, isVip, cenaMiejsca) {
+
+    const KONTENERNAWYBRANEMIEJSCA = $("#kontenerNaWybraneMiejsca");
+    const id = rzad + numer + isVip;
+
+    if ($("#" + id).length) {
+        $("#" + id).remove();
+
+    } else {
+        const $selectUlgowyNormalny = $("<select>").css("min-height", "20px").addClass("w-100");
+
+        const $opcjaNormalny = $("<option>", {
+            value: "normalny",
+            text: "Normalny"
+        });
+
+        const $opcjaUlgowy = $("<option>", {
+            value: "ulgowy",
+            text: "Ulgowy"
+        });
+
+        $selectUlgowyNormalny.append($opcjaNormalny).append($opcjaUlgowy);
+
+        const $pozycjaNaLiscie = $("<div>", {
+            class: "col-12",
+            id: id,
+            text: rzad + numer + "-" + cenaMiejsca
+        }).css("min-height", "20px");
+
+        $pozycjaNaLiscie.append($selectUlgowyNormalny);
+
+        KONTENERNAWYBRANEMIEJSCA.append($pozycjaNaLiscie);
+    }
+}
