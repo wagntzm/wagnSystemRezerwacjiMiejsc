@@ -1,11 +1,22 @@
-function getZajete(film){
-    const dane = JSON.parse(localStorage.getItem("rezerwacje"));
-    return dane[film];
+function getZajete(seans){
+    const dane = JSON.parse(localStorage.getItem("rezerwacje")) || {};
+    return dane[seans] || [];
 }
 
-function zapiszZajete(film, miejsca){
+function zapiszZajete(seans, miejsca){
     const dane = JSON.parse(localStorage.getItem("rezerwacje")) || {};
-    dane[film] = miejsca;
-    localStorage.setItem("rezerwacje", JSON.stringify(dane)) || {};
+    dane[seans] = [...new Set([...(dane[seans] || []), ...miejsca])];
+    localStorage.setItem("rezerwacje", JSON.stringify(dane));
+}
+
+function czyLosowano(seans) {
+    const dane = JSON.parse(localStorage.getItem("wylosowaneSeanse")) || {};
+    return dane[seans] === true;
+}
+
+function zapiszLosowanie(seans) {
+    const dane = JSON.parse(localStorage.getItem("wylosowaneSeanse")) || {};
+    dane[seans] = true;
+    localStorage.setItem("wylosowaneSeanse", JSON.stringify(dane));
 }
 

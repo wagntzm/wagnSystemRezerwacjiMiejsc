@@ -33,7 +33,7 @@
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 
   <div class="navbar bg-black w-100">
-    <a class="navbar-brand ms-5" href="#">wagnKino</a>
+    <a class="navbar-brand ms-5 fg-accent" href="#">wagnKino</a>
   </div>
 
   <div class="my-auto justify-content-center align-items-center h-75">
@@ -45,15 +45,26 @@
         <div class="row pt-3 px-2 md:pt-5 md:px-5">
 
             <div class="col-7 md:col-9 d-flex justify-content-start">
-              <h1>{Nazwa Filmu}</h1>
+              <h1 id="nazwaFilmu" class="fg-primary">D-DAY</h1>
             </div>
           
             <div class="col-5 md:col-3 d-flex justify-content-end">
-              <select id="wyborSeansu" class="form-select">
-                  <option value="D-DAY">D-DAY</option>
-                  <option value="akademia1">Akademia Pana Dettlaffa</option>
-                  <option value="akademia2">Akademia Pana Dettlaffa 2</option>
-              </select>
+              <div data-bs-theme="dark" class="h-100 w-100">
+                <button class="btn-outline theme-primary h-100 w-100" type="button" data-bs-toggle="menu" aria-expanded="false">
+                  Wybierz film
+                </button>
+                <div class="menu">
+                    <button class="menu-item active" type="button" data-seans="D-DAY">
+                        D-DAY
+                    </button>
+                    <button class="menu-item" type="button" data-seans="akademia1">
+                        Akademia Pana Dettlaffa
+                    </button>
+                    <button class="menu-item" type="button" data-seans="akademia2">
+                        Mr. Dettlaff z Wall Street
+                    </button>
+                </div>
+              </div>
             </div>
         </div>
         <div class="row flex-grow-1 py-2 m-0 md:align-items-center md:justify-content-center w-100" style="min-height: 0;">
@@ -64,10 +75,10 @@
                 <div class="container-fluid w-100 h-75" id="kontenerNaWybraneMiejsca">
 
                 </div>
-                <div class="container-fluid w-100 h-auto" id="podsumowanie">
-                  <h1 class="fs-lg">Podsumowanie</h1>
+                <div class="container-fluid w-100 h-auto text-center" id="podsumowanie">
+                  <h1 class="fs-md max-w-100">Podsumowanie</h1>
                   <p class="fs-md">Cena: <span id="cenaPodsumowanie"></span></p>
-                  <button type="button" class="theme-primary btn-outline btn-lg rounded-pill" style="color: white;" commandfor="invokerDialog" command="show-modal" id="przejdzDalej">Przejdź dalej</button>
+                  <button type="button" class="theme-primary btn-solid btn-lg rounded-pill max-w-100" style="color: white;" commandfor="invokerDialog" command="show-modal" id="przejdzDalej">Przejdź dalej</button>
                 </div>
             </div>
           </div>
@@ -84,9 +95,7 @@
         <h1 class="dialog-title" id="invokerDialogLabel">
             Podaj nam dane rezerwacji
         </h1>
-        <button type="button" class="btn-close"
-            commandfor="invokerDialog" command="close"
-            aria-label="Close"></button>
+        <button type="button" class="btn-close" commandfor="invokerDialog" command="close" aria-label="Close"></button>
     </div>
 
     <div class="dialog-body">
@@ -110,10 +119,7 @@
 
             <div class="mb-3">
                 <label for="telefon">Telefon</label>
-                <input type="tel" class="form-control" id="telefon"
-                    pattern="[0-9]{9}" maxlength="9"
-                    inputmode="numeric" required
-                    title="Telefon musi mieć dokładnie 9 cyfr">
+                <input type="tel" class="form-control" id="telefon" pattern="[0-9]{9}" maxlength="9" inputmode="numeric" required title="Telefon musi mieć dokładnie 9 cyfr">
             </div>
 
             <button type="submit" class="btn btn-success w-100">
@@ -131,8 +137,7 @@
     </div>
 
     <div class="dialog-footer">
-        <button type="button" class="btn-solid theme-secondary"
-            commandfor="invokerDialog" command="close">
+        <button type="button" class="btn-solid theme-secondary" commandfor="invokerDialog" command="close">
             Zamknij
         </button>
     </div>
@@ -143,7 +148,7 @@
 
     
     <script>
-      generujMiejsca(document.getElementById("kontenerNaMiejsca"));
+      generujMiejsca(document.getElementById("kontenerNaMiejsca"),"D-DAY");
     </script>
 
 

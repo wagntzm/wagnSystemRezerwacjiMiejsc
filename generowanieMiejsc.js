@@ -1,6 +1,31 @@
-function generujMiejsca(kontener, RZEDY = 8, MIEJSC_W_RZEDZIE = 10) {
+function generujMiejsca(kontener, seans, RZEDY = 8, MIEJSC_W_RZEDZIE = 10) {
 
     const $kontener = $(kontener);
+
+    const wszystkieMiejsca = [];
+
+    for (let r = 0; r < RZEDY; r++) {
+        const litera = String.fromCharCode(65 + r);
+
+        for (let m = 0; m < MIEJSC_W_RZEDZIE; m++) {
+            wszystkieMiejsca.push(litera + m);
+        }
+    }
+
+    let zajeteMiejsca = getZajete(seans);
+
+    if (!czyLosowano(seans)) {
+        const liczbaLosowanych = Math.floor(wszystkieMiejsca.length * 0.2);
+
+        const wymieszaneMiejsca = [...wszystkieMiejsca].sort(() => Math.random() - 0.5);
+
+        const wylosowaneMiejsca = wymieszaneMiejsca.slice(0, liczbaLosowanych);
+
+        zapiszZajete(seans, wylosowaneMiejsca);
+        zapiszLosowanie(seans);
+
+        zajeteMiejsca = getZajete(seans);
+    }
 
     for(let r = 0; r < RZEDY; r++){
         const litera = String.fromCharCode(65 + r);
@@ -25,7 +50,7 @@ function generujMiejsca(kontener, RZEDY = 8, MIEJSC_W_RZEDZIE = 10) {
                 $miejsce.css("color", "yellow")
             }
 
-            if (getZajete("D-DAY").includes(litera + m)) {
+            if (zajeteMiejsca.includes(litera + m)) {
                 $miejsce.prop("disabled", true).addClass("zajete");
             }
 

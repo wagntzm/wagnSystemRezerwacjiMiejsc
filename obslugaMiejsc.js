@@ -1,7 +1,29 @@
 const wybraneMiejsca = new Map();
+let aktualnySeans = "D-DAY";
 
 
 $(function() {
+
+    $(".menu").on("click", ".menu-item", function() {
+        aktualnySeans = $(this).data("seans");
+
+        $("#wyborSeansu").text($(this).text());
+        $("#nazwaFilmu").text($(this).text());
+
+        $(".menu-item").removeClass("active");
+        $(this).addClass("active");
+
+        wybraneMiejsca.clear();
+        $("#kontenerNaWybraneMiejsca").empty();
+        $("#cenaPodsumowanie").text("0.00 zł");
+
+        $("#kontenerNaMiejsca").empty();
+
+        generujMiejsca(
+            document.getElementById("kontenerNaMiejsca"),
+            aktualnySeans
+        );
+    });
 
     
 
@@ -25,7 +47,7 @@ $(function() {
             $(this).toggleClass("wybraneMiejsce");
 
         } else {
-            alert("za duzo");
+            alert("Można wybrać maksymalnie 6 miejsc na raz!");
             return;
         }
 
@@ -46,8 +68,6 @@ $(function() {
         } else {
             miejsce.cena = miejsce.cenaPoczatkowa;
         }
-
-        console.log(wybraneMiejsca);
         aktualizujPodsumowanie();
     });
 
@@ -136,23 +156,18 @@ $(function() {
 
         const miejsca = Array.from(wybraneMiejsca.keys());
 
-        zapiszZajete("D-DAY", miejsca);
+        zapiszZajete(aktualnySeans, miejsca);
 
         miejsca.forEach(miejsce => {
 
-            $("#miejsce-" + miejsce)
-                .removeClass("wybraneMiejsce")
-                .addClass("zajete")
-                .prop("disabled", true);
+            $("#miejsce-" + miejsce).removeClass("wybraneMiejsce").addClass("zajete").prop("disabled", true);
 
         });
 
         $("#formularzRezerwacji").hide();
 
         $("#danePotwierdzenia").text(
-            "Rezerwacja na nazwisko: " + imie + " " + nazwisko +
-            ". Wybrane miejsca: " + miejsca.join(", ") +
-            ". E-mail: " + email
+            "Rezerwacja na nazwisko: " + imie + " " + nazwisko + ". Wybrane miejsca: " + miejsca.join(", ") + ". E-mail: " + email
         );
 
         $("#potwierdzenieRezerwacji").prop("hidden", false);
