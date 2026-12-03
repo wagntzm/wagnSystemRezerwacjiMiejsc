@@ -1,27 +1,27 @@
 function generujMiejsca(kontener, RZEDY = 8, MIEJSC_W_RZEDZIE = 10) {
+
+    const $kontener = $(kontener);
+
     for(let r = 0; r < RZEDY; r++){
         const litera = String.fromCharCode(65 + r);
 
-        const rzad = document.createElement("div");
+        const $rzad = $("<div>", { class: "row g-1 mb-2 w-100" });
 
-        rzad.className = "row g-1 mb-2 w-100";
 
-        for (let m = 0; m < MIEJSC_W_RZEDZIE; m++){
-            const kolumna = document.createElement("div")
-            
-            kolumna.className = "col-1";
+        for (let m = 0; m < MIEJSC_W_RZEDZIE; m++) {
+            const $miejsce = $("<button>", {
+                type: "button",
+                id: "miejsce-" + litera + m,
+                class: "btn btn-secondary w-100 miejsce",
+                text: litera + m,
+                "data-rzad": litera,
+                "data-numer": m
+            }).css("min-width", "20px");
 
-            const miejsce = document.createElement("button");
-            miejsce.type = "button";
-            miejsce.className = "btn btn-secondary w-100"
-            miejsce.textContent = litera + m;
+            $("<div>", { class: "col-1" }).append($miejsce).appendTo($rzad);
+        }   
 
-            kolumna.appendChild(miejsce);
-            rzad.appendChild(kolumna);
-
-        }
-
-        kontener.appendChild(rzad);
+        $kontener.append($rzad);
 
     }
 
