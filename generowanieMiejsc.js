@@ -25,12 +25,23 @@ function generujMiejsca(kontener, RZEDY = 8, MIEJSC_W_RZEDZIE = 10) {
                 $miejsce.css("color", "yellow")
             }
 
+            if (getZajete("D-DAY").includes(litera + m)) {
+                $miejsce.prop("disabled", true).addClass("zajete");
+            }
+
+            
+
             $("<div>", { class: "col-1" }).append($miejsce).appendTo($rzad);
+
+            
+
         }   
 
         $kontener.append($rzad);
 
     }
+
+    
 
 
 }

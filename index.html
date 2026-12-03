@@ -18,6 +18,10 @@
       :root { scrollbar-gutter: auto !important; }
       #kontenerNaMiejsca .btn { font-size: .65rem; padding: .25rem 0; }
       #kontenerNaMiejsca .miejsce.wybraneMiejsce { background-color: green; }
+      #kontenerNaMiejsca .miejsce.zajete {
+          background-color: red;
+          cursor: not-allowed;
+      }
     </style>
 
     
@@ -45,17 +49,11 @@
             </div>
           
             <div class="col-5 md:col-3 d-flex justify-content-end">
-              <div data-bs-theme="dark" class="h-100 w-100">
-                <button class="btn-solid theme-secondary h-100 w-100" type="button" data-bs-toggle="menu" aria-expanded="false">
-                  Wybierz film
-                </button>
-                <div class="menu">
-                  <a class="menu-item active">Wybierz film</a>
-                  <a class="menu-item">D-DAY</a>
-                  <a class="menu-item">Akademia Pana Dettlaffa</a>
-                  <a class="menu-item">Akademia Pana Dettlaffa</a>
-                </div>
-              </div>
+              <select id="wyborSeansu" class="form-select">
+                  <option value="D-DAY">D-DAY</option>
+                  <option value="akademia1">Akademia Pana Dettlaffa</option>
+                  <option value="akademia2">Akademia Pana Dettlaffa 2</option>
+              </select>
             </div>
         </div>
         <div class="row flex-grow-1 py-2 m-0 md:align-items-center md:justify-content-center w-100" style="min-height: 0;">
@@ -63,11 +61,14 @@
 
           <div class="md:col-3 col-5 h-100">
             <div class="container-fluid bg-secondary h-100 w-100 rounded text-center">
-              <div class="row">
-                <div class="col-12" id="kontenerNaWybraneMiejsca">
+                <div class="container-fluid w-100 h-75" id="kontenerNaWybraneMiejsca">
 
                 </div>
-              </div>
+                <div class="container-fluid w-100 h-auto" id="podsumowanie">
+                  <h1 class="fs-lg">Podsumowanie</h1>
+                  <p class="fs-md">Cena: <span id="cenaPodsumowanie"></span></p>
+                  <button type="button" class="theme-primary btn-outline btn-lg rounded-pill" style="color: white;" commandfor="invokerDialog" command="show-modal" id="przejdzDalej">Przejdź dalej</button>
+                </div>
             </div>
           </div>
         </div>
@@ -75,16 +76,74 @@
       </div>
     </div>
   </div>
+
+  
+<dialog class="dialog" id="invokerDialog" aria-labelledby="invokerDialogLabel">
+
+    <div class="dialog-header">
+        <h1 class="dialog-title" id="invokerDialogLabel">
+            Podaj nam dane rezerwacji
+        </h1>
+        <button type="button" class="btn-close"
+            commandfor="invokerDialog" command="close"
+            aria-label="Close"></button>
+    </div>
+
+    <div class="dialog-body">
+
+        <form id="formularzRezerwacji">
+
+            <div class="mb-3">
+                <label for="imie">Imię</label>
+                <input type="text" class="form-control" id="imie" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="nazwisko">Nazwisko</label>
+                <input type="text" class="form-control" id="nazwisko" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email">E-mail</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="telefon">Telefon</label>
+                <input type="tel" class="form-control" id="telefon"
+                    pattern="[0-9]{9}" maxlength="9"
+                    inputmode="numeric" required
+                    title="Telefon musi mieć dokładnie 9 cyfr">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Potwierdź rezerwację
+            </button>
+
+        </form>
+
+        <div id="potwierdzenieRezerwacji" hidden>
+            <h2 class="text-success">Rezerwacja potwierdzona!</h2>
+            <p>Dziękujemy za dokonanie rezerwacji.</p>
+            <p id="danePotwierdzenia"></p>
+        </div>
+
+    </div>
+
+    <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-secondary"
+            commandfor="invokerDialog" command="close">
+            Zamknij
+        </button>
+    </div>
+
+</dialog>
+
     
 
     
     <script>
       generujMiejsca(document.getElementById("kontenerNaMiejsca"));
-
-      zapiszZajete("D-DAY", ["A3", "B5"]);
-      console.log(wczytajZajete("D-DAY"));      // ["A3", "B5"]
-      console.log(wczytajZajete("Inny film"));
-
     </script>
 
 

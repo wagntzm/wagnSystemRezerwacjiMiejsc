@@ -1,7 +1,9 @@
+const wybraneMiejsca = new Map();
+
 
 $(function() {
 
-    const wybraneMiejsca = new Map();
+    
 
     $("#kontenerNaMiejsca").on("click", ".miejsce", function () {
         const rzad = $(this).data("rzad");
@@ -28,6 +30,7 @@ $(function() {
         }
 
         odswiezListeMiejsc(rzad, numer, isVip, cenaMiejsca);
+        aktualizujPodsumowanie();
     });
 
 
@@ -45,6 +48,7 @@ $(function() {
         }
 
         console.log(wybraneMiejsca);
+        aktualizujPodsumowanie();
     });
 
 });
@@ -76,7 +80,7 @@ function odswiezListeMiejsc(rzad, numer, isVip, cenaMiejsca) {
         const $pozycjaNaLiscie = $("<div>", {
             class: "col-12",
             id: id,
-            text: rzad + numer + "-" + cenaMiejsca
+            text: rzad + numer
         }).css("min-height", "20px");
 
         $pozycjaNaLiscie.append($selectUlgowyNormalny);
@@ -84,3 +88,82 @@ function odswiezListeMiejsc(rzad, numer, isVip, cenaMiejsca) {
         KONTENERNAWYBRANEMIEJSCA.append($pozycjaNaLiscie);
     }
 }
+
+function aktualizujPodsumowanie() {
+
+    let suma = 0;
+
+    wybraneMiejsca.forEach(miejsce => {
+        suma += miejsce.cena;
+    });
+
+    $("#cenaPodsumowanie").text(suma.toFixed(2) + " zł");
+}
+
+
+$(function() {
+
+    $("#przejdzDalej").on("click", function() {
+
+        if (wybraneMiejsca.size === 0) {
+            alert("Najpierw wybierz miejsca!");
+            return;
+        }
+
+        $("#formularzRezerwacji").show();
+        $("#formularzRezerwacji")[0].reset();
+
+        $("#potwierdzenieRezerwacji").prop("hidden", true);
+
+        document.getElementById("invokerDialog").showModal();
+
+    });
+
+
+    $("#formularzRezerwacji").on("submit", function(e) {
+
+        e.preventDefault();
+
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+
+        const imie = $("#imie").val();
+        const nazwisko = $("#nazwisko").val();
+        const email = $("#email").val();
+        const telefon = $("#telefon").val();
+
+        const miejsca = Array.from(wybraneMiejsca.keys());
+
+        zapiszZajete("D-DAY", miejsca);
+
+        miejsca.forEach(miejsce => {
+
+            $("#miejsce-" + miejsce)
+                .removeClass("wybraneMiejsce")
+                .addClass("zajete")
+                .prop("disabled", true);
+
+        });
+
+        $("#formularzRezerwacji").hide();
+
+        $("#danePotwierdzenia").text(
+            "Rezerwacja na nazwisko: " + imie + " " + nazwisko +
+            ". Wybrane miejsca: " + miejsca.join(", ") +
+            ". E-mail: " + email
+        );
+
+        $("#potwierdzenieRezerwacji").prop("hidden", false);
+
+        wybraneMiejsca.clear();
+
+        $("#kontenerNaWybraneMiejsca").empty();
+
+        aktualizujPodsumowanie();
+
+    });
+
+});
+
